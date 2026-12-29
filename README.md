@@ -4,6 +4,8 @@ Lê a linha digitável ou o código de barras de um boleto, confere os dígitos 
 
 Pra quem recebe boleto colado em e-mail, planilha ou WhatsApp e precisa saber se o número está certo antes de pagar.
 
+**[Testar no navegador](https://gbkarp.github.io/boleto-parser/)**
+
 ![Cada parte do número do boleto pintada com o papel que tem](docs/tela.png)
 
 ## Rodando
