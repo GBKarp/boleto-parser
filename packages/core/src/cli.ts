@@ -3,7 +3,7 @@ import { BoletoInvalido, lerBoleto } from "./index.ts";
 
 const entrada = process.argv.slice(2).join(" ");
 if (!entrada) {
-  console.error('Uso: node src/cli.ts "<linha digitável ou código de barras>"');
+  console.error('Uso: node packages/core/src/cli.ts "<linha digitável ou código de barras>"');
   process.exit(2);
 }
 

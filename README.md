@@ -4,12 +4,21 @@ Lê a linha digitável ou o código de barras de um boleto, confere os dígitos 
 
 Pra quem recebe boleto colado em e-mail, planilha ou WhatsApp e precisa saber se o número está certo antes de pagar.
 
+![Cada parte do número do boleto pintada com o papel que tem](docs/tela.png)
+
 ## Rodando
 
 Precisa de Node 22.18 ou mais novo.
 
+```sh
+npm install
+npm run dev
+```
+
+A tela confere tudo no próprio navegador. Também dá pra usar no terminal:
+
 ```console
-$ node src/cli.ts "00190.50095 40144.816069 06809.350314 3 37370000000100"
+$ node packages/core/src/cli.ts "00190.50095 40144.816069 06809.350314 3 37370000000100"
 {
   "tipo": "banco",
   "codigoDeBarras": "00193373700000001000500940144816060680935031",
@@ -26,7 +35,7 @@ $ node src/cli.ts "00190.50095 40144.816069 06809.350314 3 37370000000100"
 No código:
 
 ```ts
-import { lerBoleto } from "./src/index.ts";
+import { lerBoleto } from "@boleto-parser/core";
 
 const boleto = lerBoleto(linha, { referencia: new Date("2008-01-01") });
 if (boleto.tipo === "banco") console.log(boleto.vencimento); // "2007-12-31"
@@ -54,10 +63,16 @@ O parser escolhe a data mais perto da `referencia`, que por padrão é hoje. Pra
 - A lista de nomes cobre só alguns bancos. Nos outros, vem o código e `nome: null`.
 - Não lê vencimento de conta de convênio, porque a posição muda de empresa pra empresa.
 
+## Estrutura
+
+| Pasta | O que tem |
+| --- | --- |
+| `packages/core` | Leitura, validação, linha de comando e testes. Sem dependências |
+| `apps/web` | Tela em React com Vite |
+
 ## Testes
 
 ```sh
-npm install
 npm run check
 npm test
 ```
