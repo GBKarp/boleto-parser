@@ -47,6 +47,7 @@ export function lerBoleto(entrada: string, opcoes: Opcoes = {}): Boleto | Conven
   if (/[^\d\s.\-]/.test(entrada)) throw new BoletoInvalido("Só pode ter números, pontos, traços e espaços");
   const n = entrada.replace(/\D/g, "");
   const referencia = opcoes.referencia ?? new Date();
+  if (Number.isNaN(referencia.getTime())) throw new TypeError("A data de referência é inválida");
 
   switch (n.length) {
     case 44:
@@ -78,6 +79,7 @@ function barrasParaLinhaBanco(b: string): string {
 }
 
 function lerBanco(b: string, referencia: Date): Boleto {
+  if (b[3] !== "9") throw new BoletoInvalido("Código de moeda precisa ser 9 (real)");
   if (mod11Banco(b.slice(0, 4) + b.slice(5)) !== Number(b[4])) {
     throw new BoletoInvalido("Dígito verificador geral não confere");
   }
