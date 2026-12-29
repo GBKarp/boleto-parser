@@ -32,7 +32,7 @@ test("lê conta de convênio", () => {
   assert.equal(c.tipo === "convenio" && c.segmento, "Energia elétrica e gás");
 });
 
-test("pega qualquer dígito trocado na linha digitável", () => {
+test("pega cada dígito trocado no boleto de exemplo", () => {
   const n = LINHA.replace(/\D/g, "");
   for (let i = 0; i < n.length; i++) {
     const trocado = n.slice(0, i) + ((Number(n[i]) + 1) % 10) + n.slice(i + 1);
@@ -51,4 +51,9 @@ test("fator de vencimento atravessa a virada de 2025", () => {
   assert.equal(vencimentoDoFator(1000, ref), "2025-02-22");
   assert.equal(vencimentoDoFator(1000, new Date("2000-07-01")), "2000-07-03");
   assert.equal(vencimentoDoFator(0, ref), null);
+});
+
+test("rejeita moeda que não é real e referência inválida", () => {
+  assert.throws(() => lerBoleto("0010" + BARRAS.slice(4)), /moeda/);
+  assert.throws(() => lerBoleto(LINHA, { referencia: new Date("x") }), /referência/);
 });
